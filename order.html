@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Your Order | 7blend Arabian Tea</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="order-page">
+    <header class="order-header">
+        <div class="container header-content">
+            <a href="index.html" class="back-arrow" aria-label="Back to Home">&#8592;</a>
+            <h1 class="brand-title-small"><a href="index.html">7blend Arabian Tea</a></h1>
+        </div>
+    </header>
+
+    <main class="container order-main">
+        <h2 class="section-title">Place Your Order</h2>
+        <form class="order-form" action="https://formsubmit.co/jemmythompson@yahoo.com" method="POST" id="orderForm">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_subject" value="☕ New Arabian Tea Order">
+            <div class="form-group">
+                <label for="tea-selection">Choose Your Blend</label>
+                <select id="tea-selection" name="tea" required>
+                    <option value="" disabled selected>Select a tea...</option>
+                    <option value="Classic Herbal Tea">Classic Herbal Tea (₦3,500)</option>
+                    <option value="Spiced Minty Tea">Spiced Minty Tea (₦3,500)</option>
+                    <option value="Arabian Coffee">Arabian Coffee (₦3,500)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <div class="quantity-controls">
+                    <button type="button" class="qty-btn" onclick="decrementQty()">-</button>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" required readonly>
+                    <button type="button" class="qty-btn" onclick="incrementQty()">+</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g. 08012345678" required pattern="[0-9]{11}">
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Order</button>
+        </form>
+        <div id="order-confirmation" class="hidden">
+            <h3>Thank you!</h3>
+            <p>Your order has been received. We will contact you shortly.</p>
+            <a href="index.html" class="back-link">Return to Home</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 7blend Arabian Tea. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function incrementQty() {
+            var value = parseInt(document.getElementById('quantity').value, 10);
+            value = isNaN(value) ? 0 : value;
+            value++;
+            document.getElementById('quantity').value = value;
+        }
+
+        function decrementQty() {
+            var value = parseInt(document.getElementById('quantity').value, 10);
+            value = isNaN(value) ? 0 : value;
+            if (value > 1) {
+                value--;
+                document.getElementById('quantity').value = value;
+            }
+        }
+
+        // document.getElementById('orderForm').addEventListener('submit', function (e) {
+        //     e.preventDefault();
+        //     this.style.display = 'none';
+        //     document.getElementById('order-confirmation').classList.remove('hidden');
+        // });
+
+        // Pre-select tea based on URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const teaParam = urlParams.get('tea');
+        if (teaParam) {
+            const select = document.getElementById('tea-selection');
+            select.value = teaParam;
+        }
+    </script>
+</body>
+
+</html>
